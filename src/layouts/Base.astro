@@ -1,0 +1,90 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { about, site, type Lang } from '../data/cv';
+import { homePath, t } from '../i18n/ui';
+import { buildJsonLd } from '../lib/seo';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { lang, title = t(lang).title, description = about[lang].description, noindex = false } = Astro.props;
+const ui = t(lang);
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const alt = {
+  es: new URL(homePath('es'), site.url).href,
+  en: new URL(homePath('en'), site.url).href,
+};
+const ogImage = new URL('/og.jpg', site.url).href;
+const mdPath = lang === 'es' ? '/cv.md' : '/en/cv.md';
+const jsonLd = JSON.stringify(buildJsonLd(lang));
+---
+
+<!doctype html>
+<html lang={ui.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Pedro José Asensio Gálvez" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#2f3142" />
+
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="es" href={alt.es} />
+          <link rel="alternate" hreflang="en" href={alt.en} />
+          <link rel="alternate" hreflang="x-default" href={alt.es} />
+          <link rel="alternate" type="text/markdown" href={mdPath} title="CV (Markdown)" />
+        </>
+      )
+    }
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Open Graph / redes -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Pedro Asensio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pedro José Asensio Gálvez — Senior Data Engineer" />
+    <meta property="og:locale" content={ui.ogLocale} />
+    <meta property="og:locale:alternate" content={t(lang === 'es' ? 'en' : 'es').ogLocale} />
+    <meta property="profile:first_name" content="Pedro José" />
+    <meta property="profile:last_name" content="Asensio Gálvez" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-mono" />
+
+    <!-- Tema antes del primer pintado (evita parpadeo) -->
+    <script is:inline>
+      (() => {
+        const s = localStorage.getItem('theme');
+        const d = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{ui.skip}</a>
+    <slot />
+  </body>
+</html>

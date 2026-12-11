@@ -1,0 +1,202 @@
+---
+import { fmtDate } from '../data/cv';
+
+export interface TimelineItem {
+  title: string;
+  org: string;
+  note?: string;
+  start: string;
+  end?: string;
+  summary?: string;
+  highlights?: string[];
+  tech?: string[];
+}
+
+interface Props {
+  items: TimelineItem[];
+  presentLabel: string;
+  currentLabel: string;
+  detailsLabel: string;
+  /** Nº de entradas que se muestran abiertas por defecto */
+  openFirst?: number;
+}
+
+const { items, presentLabel, currentLabel, detailsLabel, openFirst = 1 } = Astro.props;
+const iso = (d: string) => d; // YYYY o YYYY-MM ya son válidos para <time datetime>
+---
+
+<ol class="timeline">
+  {
+    items.map((it, i) => (
+      <li>
+        <article class="item">
+          <header>
+            <p class="period mono">
+              <time datetime={iso(it.start)}>{fmtDate(it.start)}</time> –{' '}
+              {it.end ? <time datetime={iso(it.end)}>{fmtDate(it.end)}</time> : <span>{presentLabel}</span>}
+              {!it.end && <span class="badge">{currentLabel}</span>}
+            </p>
+            <h3>{it.title}</h3>
+            <p class="org">
+              <strong>{it.org}</strong>
+              {it.note && <span> · {it.note}</span>}
+            </p>
+          </header>
+
+          {it.summary && <p class="summary">{it.summary}</p>}
+
+          {it.highlights?.length ? (
+            <details open={i < openFirst}>
+              <summary>{detailsLabel}</summary>
+              <ul class="highlights">
+                {it.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+
+          {it.tech?.length ? (
+            <ul class="chips" aria-label="Stack">
+              {it.tech.map((x) => (
+                <li class="chip">{x}</li>
+              ))}
+            </ul>
+          ) : null}
+        </article>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--line);
+  }
+  .timeline > li {
+    position: relative;
+    padding-left: 2.25rem;
+  }
+  .timeline > li + li {
+    margin-top: 1.25rem;
+  }
+  .timeline > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.55rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 3px solid var(--accent);
+  }
+  .item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+  }
+  .period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .badge {
+    margin-left: 0.4rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.72rem;
+  }
+  h3 {
+    font-size: 1.18rem;
+  }
+  .org {
+    color: var(--ink-2);
+    margin: 0.15rem 0 0.6rem;
+    font-size: 0.97rem;
+  }
+  .summary {
+    color: var(--ink-2);
+  }
+  details {
+    margin-bottom: 0.9rem;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.92rem;
+    width: fit-content;
+  }
+  .highlights {
+    margin: 0.6rem 0 0;
+    padding-left: 1.15rem;
+    color: var(--ink-2);
+  }
+  .highlights li + li {
+    margin-top: 0.35rem;
+  }
+  @media (max-width: 560px) {
+    .timeline > li {
+      padding-left: 1.4rem;
+    }
+    .timeline::before {
+      left: 5px;
+    }
+    .timeline > li::before {
+      width: 12px;
+      height: 12px;
+      border-width: 2px;
+    }
+    .item {
+      padding: 1rem;
+    }
+  }
+  @media print {
+    .timeline::before,
+    .timeline > li::before {
+      display: none;
+    }
+    .timeline > li {
+      padding-left: 0;
+    }
+    .timeline > li + li {
+      margin-top: 4mm;
+    }
+    .item {
+      border: 0;
+      padding: 0;
+    }
+    summary {
+      display: none;
+    }
+    .chip {
+      border: 0;
+      padding: 0;
+      font-size: 8.5pt;
+    }
+    .chip + .chip::before {
+      content: '· ';
+    }
+  }
+</style>

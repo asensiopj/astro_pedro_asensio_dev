@@ -1,0 +1,28 @@
+{
+  "name": "pedroasensio-dev",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CV / portfolio de Pedro José Asensio Gálvez — pedroasensio.dev",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "images": "node scripts/prepare-images.mjs",
+    "cf:dev": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.173.1"
+  }
+}

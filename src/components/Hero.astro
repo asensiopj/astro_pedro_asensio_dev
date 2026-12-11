@@ -1,0 +1,198 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import { about, person, type Lang } from '../data/cv';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const sql = lang === 'es' ? "SELECT verdad FROM datos WHERE pregunta = 'todo';" : "SELECT truth FROM data WHERE question = 'everything';";
+const alt =
+  lang === 'es'
+    ? 'Retrato de Pedro José Asensio Gálvez, Senior Data Engineer, con camiseta negra sobre fondo blanco'
+    : 'Portrait of Pedro José Asensio Gálvez, Senior Data Engineer, wearing a black t-shirt on a white background';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container grid">
+    <div class="copy">
+      <p class="kicker mono"><span aria-hidden="true">●</span> {person.locationLabel[lang]}</p>
+      <h1 id="hero-title">
+        <span class="first">{person.givenName}</span>
+        <span class="last">{person.familyName}</span>
+      </h1>
+      <p class="role">{person.headline[lang]}</p>
+      <p class="tagline">{about[lang].tagline}</p>
+      <p class="sql mono" aria-hidden="true"><span class="prompt">&gt;</span> {sql}<span class="caret"></span></p>
+      <div class="cta no-print">
+        <a class="btn primary" href={person.linkedin} rel="me noopener" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"
+            ><path
+              fill="currentColor"
+              d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"
+            ></path></svg
+          >
+          LinkedIn
+        </a>
+        <a class="btn ghost" href="#contact">{ui.contactCta}</a>
+      </div>
+    </div>
+    <div class="photo">
+      <Picture
+        src={portrait}
+        alt={alt}
+        formats={['avif', 'webp']}
+        widths={[320, 480, 640, 800]}
+        sizes="(max-width: 760px) 56vw, 360px"
+        loading="eager"
+        fetchpriority="high"
+        quality={72}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--hero);
+    color: var(--hero-ink);
+    padding-block: clamp(3rem, 8vw, 6rem);
+    overflow: hidden;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .kicker {
+    font-size: 0.82rem;
+    color: #c9ccda;
+    margin-bottom: 1.2rem;
+  }
+  .kicker span {
+    color: #6fd39a;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .first {
+    display: block;
+    font-weight: 700;
+  }
+  .last {
+    display: block;
+    font-weight: 300;
+  }
+  .role {
+    margin-top: 1rem;
+    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    color: var(--hero-accent);
+    font-weight: 500;
+  }
+  .tagline {
+    max-width: 38rem;
+    color: #d6d8e3;
+  }
+  .sql {
+    display: inline-block;
+    font-size: 0.85rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    color: #e6e8f0;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .prompt {
+    color: var(--hero-accent);
+  }
+  .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin-left: 0.2em;
+    vertical-align: text-bottom;
+    background: var(--hero-accent);
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .primary {
+    background: var(--hero-accent);
+    color: #23252f;
+  }
+  .ghost {
+    color: var(--hero-ink);
+    border-color: rgb(255 255 255 / 0.3);
+  }
+  .ghost:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .photo {
+    width: clamp(220px, 28vw, 360px);
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow:
+      0 0 0 6px rgb(255 255 255 / 0.08),
+      0 30px 60px -20px rgb(0 0 0 / 0.5);
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .photo {
+      order: -1;
+      width: min(56vw, 220px);
+    }
+  }
+  @media print {
+    .hero {
+      padding: 0 0 6mm;
+      border-bottom: 1px solid var(--line);
+    }
+    .grid {
+      grid-template-columns: 1fr auto;
+    }
+    .photo {
+      order: 0;
+      width: 32mm;
+      border-radius: 6px;
+      box-shadow: none;
+    }
+    h1 {
+      font-size: 24pt;
+    }
+    .kicker,
+    .tagline,
+    .sql {
+      color: var(--ink-2);
+    }
+    .sql {
+      display: none;
+    }
+  }
+</style>

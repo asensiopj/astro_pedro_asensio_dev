@@ -1,0 +1,51 @@
+---
+interface Props {
+  id: string;
+  n: number;
+  title: string;
+}
+const { id, n, title } = Astro.props;
+---
+
+<section id={id} class="section" aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <h2 id={`${id}-title`}>
+      <span class="n mono" aria-hidden="true">// {String(n).padStart(2, '0')}</span>
+      {title}
+    </h2>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  }
+  .section + :global(.section) {
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 1.75rem;
+  }
+  .n {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  @media print {
+    .section {
+      padding-block: 5mm;
+    }
+    h2 {
+      font-size: 14pt;
+      margin-bottom: 3mm;
+    }
+    .n {
+      display: none;
+    }
+  }
+</style>

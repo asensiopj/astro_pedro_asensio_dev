@@ -1,0 +1,275 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Timeline from '../components/Timeline.astro';
+import TagList from '../components/TagList.astro';
+import Footer from '../components/Footer.astro';
+import { about, certifications, education, experience, person, skills, type Lang } from '../data/cv';
+import { sectionIds, t } from '../i18n/ui';
+
+// "/" → español (por defecto) · "/en/" → inglés
+export const getStaticPaths = (() => [
+  { params: { lang: undefined }, props: { lang: 'es' } },
+  { params: { lang: 'en' }, props: { lang: 'en' } },
+]) satisfies GetStaticPaths;
+
+const lang = Astro.props.lang as Lang;
+const ui = t(lang);
+const n = (id: (typeof sectionIds)[number]) => sectionIds.indexOf(id) + 1;
+
+const expItems = experience.map((e) => ({
+  title: e.role[lang],
+  org: e.company,
+  note: e.companyNote?.[lang],
+  start: e.start,
+  end: e.end,
+  summary: e.summary[lang],
+  highlights: e.highlights[lang],
+  tech: e.tech,
+}));
+
+const eduItems = education.map((e) => ({ title: e.title[lang], org: e.school, start: e.start, end: e.end }));
+---
+
+<Base lang={lang}>
+  <Header lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+
+    <Section id="about" n={n('about')} title={ui.nav.about}>
+      <div class="about">
+        <div class="prose">
+          {about[lang].paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <aside class="facts" aria-label={ui.languages}>
+          <h3 class="mono">{ui.languages}</h3>
+          <ul>
+            {
+              person.languages.map((l) => (
+                <li>
+                  <span>{l.name[lang]}</span>
+                  <span class="mono">{l.level[lang]}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+    </Section>
+
+    <Section id="experience" n={n('experience')} title={ui.nav.experience}>
+      <Timeline items={expItems} presentLabel={ui.present} currentLabel={ui.current} detailsLabel={ui.details} openFirst={1} />
+    </Section>
+
+    <Section id="stack" n={n('stack')} title={ui.nav.stack}>
+      <TagList groups={skills.map((g) => ({ name: g.name[lang], items: g.items }))} />
+    </Section>
+
+    <Section id="certifications" n={n('certifications')} title={ui.nav.certifications}>
+      <ul class="certs">
+        {
+          certifications.map((c) => (
+            <li class:list={['cert', { ms: c.code }]}>
+              <p class="cert-meta mono">
+                {c.code ?? c.issuer} · {c.year}
+                {c.note && ` · ${c.note[lang]}`}
+              </p>
+              <p class="cert-name">{c.name[lang]}</p>
+              {c.code && <p class="cert-issuer">{c.issuer}</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+
+    <Section id="education" n={n('education')} title={ui.nav.education}>
+      <Timeline items={eduItems} presentLabel={ui.present} currentLabel={ui.current} detailsLabel={ui.details} openFirst={0} />
+    </Section>
+
+    <Section id="contact" n={n('contact')} title={ui.nav.contact}>
+      <div class="contact">
+        <div>
+          <p class="contact-title">{ui.contactTitle}</p>
+          <p class="contact-text">{ui.contactText}</p>
+        </div>
+        <div class="contact-links">
+          <a class="btn solid" href={person.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+          <a class="btn outline" data-email data-u={person.email.user} data-d={person.email.domain} href="#contact">
+            {ui.emailLabel}: <span class="mono">{person.email.user} [at] {person.email.domain}</span>
+          </a>
+        </div>
+      </div>
+    </Section>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<script>
+  // Email ensamblado en cliente: evita que los bots lo extraigan del HTML
+  document.querySelectorAll<HTMLAnchorElement>('[data-email]').forEach((a) => {
+    const addr = `${a.dataset.u}@${a.dataset.d}`;
+    a.href = `mailto:${addr}`;
+    const label = a.querySelector('span');
+    if (label) label.textContent = addr;
+  });
+</script>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .prose {
+    max-width: 44rem;
+    color: var(--ink-2);
+    font-size: 1.08rem;
+  }
+  .prose p:first-child {
+    color: var(--ink);
+  }
+  .facts {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+  }
+  .facts h3 {
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .facts ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .facts li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.35rem 0;
+  }
+  .facts li + li {
+    border-top: 1px dashed var(--line);
+  }
+
+  .certs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+  .cert {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+  }
+  .cert.ms {
+    border-top: 3px solid var(--accent);
+  }
+  .cert p {
+    margin: 0;
+  }
+  .cert-meta {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .cert-name {
+    font-weight: 600;
+    margin-top: 0.3rem !important;
+    line-height: 1.35;
+  }
+  .cert-issuer {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--hero);
+    color: var(--hero-ink);
+    border-radius: calc(var(--radius) + 6px);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .contact-title {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+  }
+  .contact-text {
+    max-width: 36rem;
+    color: #d6d8e3;
+    margin: 0;
+  }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .solid {
+    background: var(--hero-accent);
+    color: #23252f;
+  }
+  .outline {
+    color: var(--hero-ink);
+    border-color: rgb(255 255 255 / 0.3);
+  }
+
+  @media (max-width: 760px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    .about {
+      grid-template-columns: 1fr 45mm;
+      gap: 6mm;
+    }
+    .prose {
+      font-size: 10.5pt;
+    }
+    .facts,
+    .cert,
+    .cert.ms {
+      border: 0;
+      padding: 0;
+    }
+    .contact-title {
+      font-size: 12pt;
+    }
+    .certs {
+      grid-template-columns: 1fr 1fr;
+      gap: 2mm 6mm;
+    }
+    .contact {
+      background: none;
+      color: var(--ink);
+      padding: 0;
+    }
+    .contact-text {
+      color: var(--ink-2);
+    }
+    .contact-links .btn {
+      padding: 0;
+      color: var(--ink);
+      background: none;
+      border: 0;
+    }
+  }
+</style>

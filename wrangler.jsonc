@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pedroasensio-dev",
+  "compatibility_date": "2026-12-01",
+  // Sitio 100 % estático: Cloudflare sirve ./dist como static assets (sin Worker)
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "pedroasensio.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": true
+}

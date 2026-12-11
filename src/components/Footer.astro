@@ -1,0 +1,55 @@
+---
+import { person, site, type Lang } from '../data/cv';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container row">
+    <p>© {year} {person.name}</p>
+    <p class="meta no-print">
+      {ui.footer} · <a href={person.linkedin} rel="me noopener" target="_blank">LinkedIn</a> ·
+      <a href={site.repo} rel="me noopener" target="_blank">GitHub</a> ·
+      <a href="/llms.txt">llms.txt</a>
+    </p>
+    <p class="print-only">pedroasensio.dev · {person.linkedin.replace('https://www.', '')}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 2rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+  p {
+    margin: 0;
+  }
+  a {
+    color: inherit;
+  }
+  .print-only {
+    display: none;
+  }
+  @media print {
+    .site-footer {
+      padding-block: 4mm 0;
+    }
+    .print-only {
+      display: block;
+    }
+  }
+</style>

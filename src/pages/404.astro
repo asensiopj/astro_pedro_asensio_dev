@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/ui';
+const es = t('es');
+const en = t('en');
+---
+
+<Base lang="es" title={`404 — ${es.notFoundTitle} · Pedro Asensio`} description={es.notFoundText} noindex>
+  <main id="main" class="nf container">
+    <p class="mono code">SELECT * FROM pages WHERE url = ?;<br /><span>-- 0 rows</span></p>
+    <h1>404 · {es.notFoundTitle}</h1>
+    <p>{es.notFoundText} <span lang="en">/ {en.notFoundText}</span></p>
+    <p class="links">
+      <a class="btn" href="/">{es.backHome}</a>
+      <a class="btn" href="/en/" lang="en">{en.backHome}</a>
+    </p>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    gap: 0.5rem;
+  }
+  .code {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .code span {
+    color: var(--accent);
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    background: var(--ink);
+    color: var(--bg);
+  }
+</style>

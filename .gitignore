@@ -1,0 +1,27 @@
+# build
+dist/
+.astro/
+.wrangler/
+
+# deps
+node_modules/
+
+# entorno / secretos (usar variables de entorno o Cloudflare secrets)
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# fotos originales sin procesar (pesadas; las derivadas van en src/assets y public)
+images/
+
+# logs y SO
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# capturas de verificación
+.playwright-mcp/
