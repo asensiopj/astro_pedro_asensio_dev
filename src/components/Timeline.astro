@@ -1,4 +1,5 @@
 ---
+import { iconFor } from '../data/icons';
 import { fmtDate } from '../data/cv';
 
 export interface TimelineItem {
@@ -59,7 +60,7 @@ const iso = (d: string) => d; // YYYY o YYYY-MM ya son válidos para <time datet
           {it.tech?.length ? (
             <ul class="chips" aria-label="Stack">
               {it.tech.map((x) => (
-                <li class="chip">{x}</li>
+                <li class="chip">{iconFor(x) && <img src={iconFor(x)} alt="" width="14" height="14" loading="lazy" decoding="async" />}{x}</li>
               ))}
             </ul>
           ) : null}

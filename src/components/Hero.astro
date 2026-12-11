@@ -17,45 +17,47 @@ const alt =
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container grid">
-    <div class="copy">
-      <p class="kicker mono"><span aria-hidden="true">●</span> {person.locationLabel[lang]}</p>
-      <h1 id="hero-title">
-        <span class="first">{person.givenName}</span>
-        <span class="last">{person.familyName}</span>
-      </h1>
-      <p class="role">{person.headline[lang]}</p>
-      <p class="tagline">{about[lang].tagline}</p>
-      <ul class="print-only print-contact mono">
-        <li>pedroasensio.dev</li>
-        <li>{person.linkedin.replace('https://www.', '')}</li>
-        <li data-email-text>{person.email.user} [at] {person.email.domain}</li>
-      </ul>
-      <p class="sql mono" aria-hidden="true"><span class="prompt">&gt;</span> {sql}<span class="caret"></span></p>
-      <div class="cta no-print">
-        <a class="btn primary" href={person.linkedin} rel="me noopener" target="_blank">
-          <svg viewBox="0 0 24 24" aria-hidden="true"
-            ><path
-              fill="currentColor"
-              d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"
-            ></path></svg
-          >
-          LinkedIn
-        </a>
-        <a class="btn ghost" href="#contact">{ui.contactCta}</a>
+  <div class="container">
+    <p class="kicker mono"><span aria-hidden="true">●</span> {person.locationLabel[lang]}</p>
+    <h1 id="hero-title">
+      <span class="first">{person.givenName}</span>
+      <span class="last">{person.familyName}</span>
+    </h1>
+    <div class="body">
+      <div class="photo">
+        <Picture
+          src={portrait}
+          alt={alt}
+          formats={['avif', 'webp']}
+          widths={[256, 400, 600]}
+          sizes="(max-width: 760px) 128px, 200px"
+          loading="eager"
+          fetchpriority="high"
+          quality={72}
+        />
       </div>
-    </div>
-    <div class="photo">
-      <Picture
-        src={portrait}
-        alt={alt}
-        formats={['avif', 'webp']}
-        widths={[320, 480, 640, 800]}
-        sizes="(max-width: 760px) 56vw, 360px"
-        loading="eager"
-        fetchpriority="high"
-        quality={72}
-      />
+      <div class="details">
+        <p class="role">{person.headline[lang]}</p>
+        <p class="tagline">{about[lang].tagline}</p>
+        <ul class="print-only print-contact mono">
+          <li>pedroasensio.dev</li>
+          <li>{person.linkedin.replace('https://www.', '')}</li>
+          <li data-email-text>{person.email.user} [at] {person.email.domain}</li>
+        </ul>
+        <p class="sql mono" aria-hidden="true"><span class="prompt">&gt;</span> {sql}<span class="caret"></span></p>
+        <div class="cta no-print">
+          <a class="btn primary" href={person.linkedin} rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true"
+              ><path
+                fill="currentColor"
+                d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"
+              ></path></svg
+            >
+            LinkedIn
+          </a>
+          <a class="btn ghost" href="#contact">{ui.contactCta}</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -67,11 +69,12 @@ const alt =
     padding-block: clamp(3rem, 8vw, 6rem);
     overflow: hidden;
   }
-  .grid {
+  .body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3rem);
     align-items: center;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
   }
   .kicker {
     font-size: 0.82rem;
@@ -95,7 +98,7 @@ const alt =
     font-weight: 300;
   }
   .role {
-    margin-top: 1rem;
+    margin-top: 0;
     font-size: clamp(1.1rem, 2.4vw, 1.4rem);
     color: var(--hero-accent);
     font-weight: 500;
@@ -151,13 +154,13 @@ const alt =
     background: rgb(255 255 255 / 0.08);
   }
   .photo {
-    width: clamp(220px, 28vw, 360px);
+    width: clamp(150px, 15vw, 200px);
     aspect-ratio: 4 / 5;
     border-radius: calc(var(--radius) * 1.7);
     overflow: hidden;
     background: #fff;
     box-shadow:
-      0 0 0 6px rgb(255 255 255 / 0.08),
+      0 0 0 4px rgb(255 255 255 / 0.08),
       0 30px 60px -20px rgb(0 0 0 / 0.5);
   }
   .photo :global(img) {
@@ -170,12 +173,12 @@ const alt =
       white-space: normal;
       overflow-wrap: anywhere;
     }
-    .grid {
+    .body {
       grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
     }
     .photo {
-      order: -1;
-      width: min(56vw, 220px);
+      width: clamp(104px, 31vw, 128px);
     }
   }
   @media print {
@@ -183,13 +186,13 @@ const alt =
       padding: 7mm 8mm;
       border-radius: var(--radius);
     }
-    .grid {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 8mm;
+    .body {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 7mm;
+      margin-top: 3mm;
     }
     .photo {
-      order: 0;
-      width: 34mm;
+      width: 30mm;
       border-radius: var(--radius-sm);
       box-shadow: none;
     }
@@ -201,7 +204,7 @@ const alt =
       font-size: 25pt;
     }
     .role {
-      margin-top: 2mm;
+      margin-top: 0;
       font-size: 12.5pt;
     }
     .tagline {

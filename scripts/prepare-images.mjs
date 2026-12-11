@@ -21,12 +21,11 @@ if (!existsSync(SRC)) {
 }
 mkdirSync(dirname(PORTRAIT), { recursive: true });
 
-// Encuadre de retrato (coordenadas sobre el original 3648×5472), criterio fotográfico:
-//  - ojos sobre el tercio superior y ~11 % de aire sobre la cabeza
-//  - cara ligeramente a la derecha del centro: aire en la dirección de la mirada
-//  - hombro izquierdo con margen (sin tangentes), hombro derecho cortado con decisión
-//  - corte inferior a media altura del pecho, lejos de codos y manos
-const crop = { left: 470, top: 240, width: 2040, height: 2550 };
+// Encuadre de retrato (coordenadas sobre el original 3648×5472):
+//  - cara centrada y ojos sobre la línea del tercio superior
+//  - ~18 % de aire sobre la cabeza para que no quede pegada al borde
+//  - plano algo más abierto; corte a la altura del pecho, lejos de codos y manos
+const crop = { left: 560, top: 0, width: 2320, height: 2900 };
 
 await sharp(SRC)
   .rotate() // respeta orientación EXIF antes de descartarla

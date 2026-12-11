@@ -101,30 +101,24 @@ export const experience: Experience[] = [
     location: { es: 'Murcia, España', en: 'Murcia, Spain' },
     start: '2025-10',
     summary: {
-      es: 'Diseño y desarrollo, junto al equipo de datos, de la plataforma de datos moderna de la compañía: ingesta, modelado, calidad, BI y despliegue continuo.',
-      en: "Design and development, together with the data team, of the company's modern data platform: ingestion, modelling, data quality, BI and continuous delivery.",
+      es: 'Formo parte del equipo de datos que construye la plataforma de datos de la empresa, desde la ingesta hasta los informes.',
+      en: "I'm part of the data team building the company's data platform, from ingestion to reporting.",
     },
     highlights: {
       es: [
-        'Plataforma de datos en Google Cloud (BigQuery) con dbt y arquitectura medallion: cientos de modelos incrementales (merge / insert_overwrite, particionado y clustering), macros reutilizables y más de 500 tests de calidad de datos.',
-        'Framework ELT propio en Python dirigido por configuración YAML, con conectores a bases de datos (SQL Server, PostgreSQL, MySQL/MariaDB) y a más de 15 APIs de e-commerce, publicidad y analítica digital, marketing y logística, desplegado en contenedores Docker sobre Cloud Run, Cloud Storage y Secret Manager.',
-        'CI/CD en GitLab con lint (Ruff, Black, Bandit), tests (Pytest) y despliegues por entornos dev / uat / prod; trunk-based development y Conventional Commits.',
-        'Modelado financiero y contable con tests automáticos de cuadre y validación cruzada durante una migración de ERP.',
-        'Power BI y Microsoft Fabric: modelos semánticos de ventas, finanzas y producto con DAX avanzado; gobierno y despliegue (workspaces, deployment pipelines, seguridad, refrescos y monitorización de la salud del BI).',
-        'Fabric Data Apps en TypeScript/React que consultan modelos semánticos, además de previsión de demanda y automatización documental (extracción de datos de PDFs).',
-        'Desarrollo asistido por agentes de IA (MCP, skills) integrado en el flujo de ingeniería.',
+        'Modelado en BigQuery con dbt (capas bronze, silver y gold) y tests de calidad de datos.',
+        'Ingesta en Python desde bases de datos y APIs, desplegada en Cloud Run con CI/CD en GitLab.',
+        'Modelos semánticos en Power BI y Microsoft Fabric para ventas, finanzas y producto, y su gobierno y despliegue.',
+        'Modelos financieros con cuadres automáticos, que nos ayudaron en la migración del ERP.',
       ],
       en: [
-        'Data platform on Google Cloud (BigQuery) with dbt and a medallion architecture: hundreds of incremental models (merge / insert_overwrite, partitioning and clustering), reusable macros and 500+ data quality tests.',
-        'In-house, YAML-driven Python ELT framework with connectors to databases (SQL Server, PostgreSQL, MySQL/MariaDB) and 15+ APIs covering e-commerce, digital advertising and analytics, marketing and logistics, deployed as Docker containers on Cloud Run, Cloud Storage and Secret Manager.',
-        'GitLab CI/CD with linting (Ruff, Black, Bandit), testing (Pytest) and dev / uat / prod deployments; trunk-based development and Conventional Commits.',
-        'Finance and accounting data models with automated balancing tests and cross-validation during an ERP migration.',
-        'Power BI and Microsoft Fabric: sales, finance and product semantic models with advanced DAX; governance and deployment (workspaces, deployment pipelines, security, refreshes and BI health monitoring).',
-        'Fabric Data Apps in TypeScript/React querying semantic models, plus demand forecasting and document automation (PDF data extraction).',
-        'AI-agent-assisted development (MCP, skills) built into the engineering workflow.',
+        'BigQuery modelling with dbt (bronze, silver and gold layers) and data quality tests.',
+        'Python ingestion from databases and APIs, deployed on Cloud Run with GitLab CI/CD.',
+        'Power BI and Microsoft Fabric semantic models for sales, finance and product, plus their governance and deployment.',
+        'Finance models with automated reconciliation checks, which helped us through the ERP migration.',
       ],
     },
-    tech: ['BigQuery', 'dbt', 'Python', 'Docker', 'Cloud Run', 'GitLab CI/CD', 'Power BI', 'Microsoft Fabric', 'DAX', 'TypeScript'],
+    tech: ['BigQuery', 'dbt', 'Python', 'Cloud Run', 'GitLab CI/CD', 'Power BI', 'Microsoft Fabric', 'DAX'],
   },
   {
     role: { es: 'Senior Data Analyst Consultant', en: 'Senior Data Analyst Consultant' },
@@ -283,7 +277,7 @@ export const certifications: Certification[] = [
 ];
 
 export const skills: SkillGroup[] = [
-  { name: { es: 'Lenguajes', en: 'Languages' }, items: ['SQL', 'Python', 'DAX', 'TypeScript'] },
+  { name: { es: 'Lenguajes', en: 'Languages' }, items: ['SQL', 'Python', 'DAX'] },
   { name: { es: 'BI y visualización', en: 'BI & visualization' }, items: ['Power BI', 'Microsoft Fabric', 'Semantic models', 'Tableau', 'Qlik Sense'] },
   { name: { es: 'Cloud', en: 'Cloud' }, items: ['Google Cloud', 'BigQuery', 'Cloud Run', 'Cloud Storage', 'Microsoft Azure'] },
   { name: { es: 'Ingeniería de datos', en: 'Data engineering' }, items: ['dbt', 'ELT / ETL', 'Medallion architecture', 'Dimensional modelling', 'Docker', 'Pentaho'] },

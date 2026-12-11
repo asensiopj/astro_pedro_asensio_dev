@@ -194,6 +194,9 @@ a:hover {
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
   font-family: var(--font-code);
   font-size: 0.78rem;
   padding: 0.22rem 0.6rem;
@@ -201,6 +204,12 @@ a:hover {
   background: var(--chip);
   color: var(--ink-2);
   border: 1px var(--line-style) var(--line);
+}
+
+.chip img {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
 }
 
 .icon-btn {
