@@ -278,7 +278,7 @@ export const certifications: Certification[] = [
 
 export const skills: SkillGroup[] = [
   { name: { es: 'Lenguajes', en: 'Languages' }, items: ['SQL', 'Python', 'DAX'] },
-  { name: { es: 'BI y visualización', en: 'BI & visualization' }, items: ['Power BI', 'Microsoft Fabric', 'Semantic models', 'Tableau', 'Qlik Sense'] },
+  { name: { es: 'BI y visualización', en: 'BI & visualization' }, items: ['Power BI', 'Microsoft Fabric', 'Tableau', 'Qlik Sense'] },
   { name: { es: 'Cloud', en: 'Cloud' }, items: ['Google Cloud', 'BigQuery', 'Cloud Run', 'Cloud Storage', 'Microsoft Azure'] },
   { name: { es: 'Ingeniería de datos', en: 'Data engineering' }, items: ['dbt', 'ELT / ETL', 'Medallion architecture', 'Dimensional modelling', 'Docker', 'Pentaho'] },
   { name: { es: 'Bases de datos', en: 'Databases' }, items: ['BigQuery', 'SQL Server', 'PostgreSQL', 'MySQL / MariaDB'] },
