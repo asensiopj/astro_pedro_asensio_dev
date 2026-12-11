@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../data/cv';
 import { homePath, otherLang, sectionIds, t } from '../i18n/ui';
+import Customizer from './Customizer.astro';
 
 interface Props {
   lang: Lang;
@@ -48,6 +49,7 @@ const other = otherLang(lang);
           ></path></svg
         >
       </button>
+      <Customizer lang={lang} />
       <button class="btn btn-print" type="button" data-print aria-label={ui.printLabel}>
         <svg viewBox="0 0 24 24" aria-hidden="true"
           ><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -60,27 +62,31 @@ const other = otherLang(lang);
 </header>
 
 <script>
-  const root = document.documentElement;
+  import { update } from '../lib/prefs';
+
+  // Cambio rápido claro/oscuro (sincronizado con el panel de personalización)
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    localStorage.setItem('theme', next);
+    update({ theme: document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark' });
   });
 
   // Imprimir: abre todos los <details> para que el PDF salga completo
   document.querySelectorAll<HTMLElement>('[data-print]').forEach((b) =>
     b.addEventListener('click', () => window.print()),
   );
+  // y el título del documento da nombre al PDF al guardarlo
   const opened = new Set<HTMLDetailsElement>();
-  addEventListener('beforeprint', () =>
+  const pageTitle = document.title;
+  addEventListener('beforeprint', () => {
+    document.title = `CV_Pedro_Asensio_Galvez_${document.documentElement.lang.slice(0, 2).toUpperCase()}`;
     document.querySelectorAll('details').forEach((d) => {
       if (!d.open) {
         d.open = true;
         opened.add(d);
       }
-    }),
-  );
+    });
+  });
   addEventListener('afterprint', () => {
+    document.title = pageTitle;
     opened.forEach((d) => (d.open = false));
     opened.clear();
   });
@@ -93,7 +99,7 @@ const other = otherLang(lang);
     z-index: 50;
     background: color-mix(in srgb, var(--bg) 82%, transparent);
     backdrop-filter: saturate(160%) blur(10px);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px var(--line-style) var(--line);
   }
   .bar {
     display: flex;
@@ -106,7 +112,7 @@ const other = otherLang(lang);
     place-items: center;
     width: 2.4rem;
     height: 2.4rem;
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     background: var(--hero);
     color: var(--hero-accent);
     font-weight: 600;
@@ -131,11 +137,15 @@ const other = otherLang(lang);
     gap: 0.35rem;
     align-items: baseline;
     padding: 0.4rem 0.6rem;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     color: var(--ink-2);
     text-decoration: none;
     font-size: 0.92rem;
     white-space: nowrap;
+  }
+  .nav a[aria-current='true'] {
+    color: var(--ink);
+    background: var(--accent-soft);
   }
   .nav a:hover {
     background: var(--chip);
@@ -150,24 +160,6 @@ const other = otherLang(lang);
     align-items: center;
     gap: 0.4rem;
     flex: none;
-  }
-  .icon-btn {
-    display: grid;
-    place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    cursor: pointer;
-    text-decoration: none;
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-  .icon-btn svg {
-    width: 1.15rem;
-    height: 1.15rem;
   }
   :global([data-theme='dark']) .sun,
   :global([data-theme='light']) .moon {

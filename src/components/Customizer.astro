@@ -1,0 +1,252 @@
+---
+import type { Lang } from '../data/cv';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang).custom;
+
+const groups = [
+  { name: 'theme', label: c.theme, options: Object.entries(c.themes) },
+  { name: 'corners', label: c.corners, options: Object.entries(c.cornersOpts) },
+  { name: 'lines', label: c.lines, options: Object.entries(c.linesOpts) },
+] as const;
+const accents = Object.entries(c.accents);
+---
+
+<button class="icon-btn" type="button" popovertarget="customizer" aria-label={c.open} title={c.open}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"
+    ><path
+      d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"></path><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle><circle
+      cx="10"
+      cy="12"
+      r="2"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"></circle><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle></svg
+  >
+</button>
+
+<div id="customizer" popover class="panel no-print" role="dialog" aria-labelledby="customizer-title">
+  <div class="head">
+    <p id="customizer-title" class="mono">// {c.title}</p>
+    <button class="close" type="button" popovertarget="customizer" popovertargetaction="hide" aria-label={c.close}>×</button>
+  </div>
+
+  <form id="prefs-form">
+    <fieldset>
+      <legend>{c.accent}</legend>
+      <div class="swatches">
+        {
+          accents.map(([value, label]) => (
+            <label class:list={['swatch', value]} title={label}>
+              <input class="visually-hidden" type="radio" name="accent" value={value} />
+              <span class="visually-hidden">{label}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    {
+      groups.map((g) => (
+        <fieldset>
+          <legend>{g.label}</legend>
+          <div class="segmented">
+            {g.options.map(([value, label]) => (
+              <label>
+                <input class="visually-hidden" type="radio" name={g.name} value={value} />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+
+    <div class="foot">
+      <small>{c.note}</small>
+      <button type="button" id="prefs-reset" class="reset">{c.reset}</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  import { read, reset, update, type Prefs } from '../lib/prefs';
+
+  const form = document.getElementById('prefs-form') as HTMLFormElement | null;
+
+  const sync = (p: Prefs) => {
+    if (!form) return;
+    for (const [k, v] of Object.entries(p)) {
+      const input = form.querySelector<HTMLInputElement>(`input[name="${k}"][value="${v}"]`);
+      if (input) input.checked = true;
+    }
+  };
+
+  sync(read());
+  form?.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    update({ [el.name]: el.value } as Partial<Prefs>);
+  });
+  document.getElementById('prefs-reset')?.addEventListener('click', reset);
+  document.addEventListener('prefs-change', (e) => sync((e as CustomEvent<Prefs>).detail));
+</script>
+
+<style>
+  .panel {
+    position: fixed;
+    inset: 4.6rem 1rem auto auto;
+    margin: 0;
+    width: min(20rem, calc(100vw - 2rem));
+    padding: 1rem 1.1rem 1.1rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px var(--line-style) var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.35);
+  }
+  .panel:popover-open {
+    animation: pop 0.16s ease-out;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .head p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+  .close {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.2rem 0.4rem;
+    border-radius: var(--radius-sm);
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0.55rem 0;
+  }
+  legend {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.45rem;
+    padding: 0;
+  }
+
+  .swatches {
+    display: flex;
+    gap: 0.55rem;
+  }
+  .swatch {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: var(--pill);
+    cursor: pointer;
+    border: 2px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
+    transition: transform 0.12s ease;
+  }
+  .swatch:hover {
+    transform: scale(1.08);
+  }
+  .swatch:has(input:checked) {
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+  .swatch:has(input:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .amber {
+    background: #e8914a;
+  }
+  .blue {
+    background: #3b7be0;
+  }
+  .green {
+    background: #2fa36a;
+  }
+  .violet {
+    background: #8a62e6;
+  }
+  .rose {
+    background: #e0507c;
+  }
+
+  .segmented {
+    display: flex;
+    padding: 3px;
+    gap: 3px;
+    background: var(--chip);
+    border-radius: var(--radius-sm);
+  }
+  .segmented label {
+    flex: 1;
+  }
+  .segmented span {
+    display: block;
+    text-align: center;
+    padding: 0.35rem 0.4rem;
+    font-size: 0.85rem;
+    border-radius: calc(var(--radius-sm) - 2px);
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .segmented input:checked + span {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  }
+  .segmented input:focus-visible + span {
+    outline: 3px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+    padding-top: 0.75rem;
+    border-top: 1px var(--line-style) var(--line);
+  }
+  small {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+  .reset {
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: none;
+    border: 1px var(--line-style) var(--line);
+    border-radius: var(--pill);
+    padding: 0.3rem 0.75rem;
+    cursor: pointer;
+  }
+</style>

@@ -26,6 +26,11 @@ const alt =
       </h1>
       <p class="role">{person.headline[lang]}</p>
       <p class="tagline">{about[lang].tagline}</p>
+      <ul class="print-only print-contact mono">
+        <li>pedroasensio.dev</li>
+        <li>{person.linkedin.replace('https://www.', '')}</li>
+        <li data-email-text>{person.email.user} [at] {person.email.domain}</li>
+      </ul>
       <p class="sql mono" aria-hidden="true"><span class="prompt">&gt;</span> {sql}<span class="caret"></span></p>
       <div class="cta no-print">
         <a class="btn primary" href={person.linkedin} rel="me noopener" target="_blank">
@@ -103,7 +108,7 @@ const alt =
     display: inline-block;
     font-size: 0.85rem;
     padding: 0.55rem 0.9rem;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: rgb(255 255 255 / 0.06);
     border: 1px solid rgb(255 255 255 / 0.1);
     color: #e6e8f0;
@@ -148,7 +153,7 @@ const alt =
   .photo {
     width: clamp(220px, 28vw, 360px);
     aspect-ratio: 4 / 5;
-    border-radius: 24px;
+    border-radius: calc(var(--radius) * 1.7);
     overflow: hidden;
     background: #fff;
     box-shadow:
@@ -161,6 +166,10 @@ const alt =
     object-fit: cover;
   }
   @media (max-width: 760px) {
+    .sql {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
     .grid {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -171,28 +180,51 @@ const alt =
   }
   @media print {
     .hero {
-      padding: 0 0 6mm;
-      border-bottom: 1px solid var(--line);
+      padding: 7mm 8mm;
+      border-radius: var(--radius);
     }
     .grid {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8mm;
     }
     .photo {
       order: 0;
-      width: 32mm;
-      border-radius: 6px;
+      width: 34mm;
+      border-radius: var(--radius-sm);
       box-shadow: none;
     }
-    h1 {
-      font-size: 24pt;
+    .kicker {
+      margin-bottom: 2mm;
+      font-size: 8pt;
     }
-    .kicker,
-    .tagline,
-    .sql {
-      color: var(--ink-2);
+    h1 {
+      font-size: 25pt;
+    }
+    .role {
+      margin-top: 2mm;
+      font-size: 12.5pt;
+    }
+    .tagline {
+      margin-bottom: 3mm;
+      font-size: 9.5pt;
     }
     .sql {
       display: none;
+    }
+    .print-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1mm 5mm;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 8pt;
+      color: #e6e8f0;
+    }
+    .print-contact li::before {
+      content: '›';
+      margin-right: 1.5mm;
+      color: var(--hero-accent);
     }
   }
 </style>

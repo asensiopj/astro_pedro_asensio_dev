@@ -276,8 +276,8 @@ export const certifications: Certification[] = [
   { name: { es: 'Microsoft Certified: Azure Data Fundamentals', en: 'Microsoft Certified: Azure Data Fundamentals' }, issuer: 'Microsoft', code: 'DP-900', year: 2022 },
   { name: { es: 'Data Storyteller — Nivel II', en: 'Data Storyteller — Level II' }, issuer: 'Capgemini', year: 2024 },
   { name: { es: 'Data Storyteller — Nivel I', en: 'Data Storyteller — Level I' }, issuer: 'Capgemini', year: 2023 },
-  { name: { es: 'Qlik Sense Analytics Development (20 h)', en: 'Qlik Sense Analytics Development (20 h)' }, issuer: 'Udemy', year: 2020 },
-  { name: { es: 'Python for Data Science and Machine Learning Bootcamp (23 h)', en: 'Python for Data Science and Machine Learning Bootcamp (23 h)' }, issuer: 'Udemy', year: 2019 },
+  { name: { es: 'Qlik Sense Analytics Development (20\u00a0h)', en: 'Qlik Sense Analytics Development (20\u00a0h)' }, issuer: 'Udemy', year: 2020 },
+  { name: { es: 'Python for Data Science and Machine Learning Bootcamp (23\u00a0h)', en: 'Python for Data Science and Machine Learning Bootcamp (23\u00a0h)' }, issuer: 'Udemy', year: 2019 },
   { name: { es: 'Tableau Desktop Intermediate', en: 'Tableau Desktop Intermediate' }, issuer: 'Visualitics', year: 2018 },
   { name: { es: 'Scrum Manager', en: 'Scrum Manager' }, issuer: 'Centic', year: 2017 },
 ];

@@ -28,7 +28,7 @@ const { groups } = Astro.props;
   }
   .group {
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 1px var(--line-style) var(--line);
     border-radius: var(--radius);
     padding: 1.1rem 1.2rem;
   }
@@ -46,23 +46,23 @@ const { groups } = Astro.props;
   }
   @media print {
     .groups {
-      grid-template-columns: 1fr 1fr;
-      gap: 3mm;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3mm 5mm;
     }
     .group {
       border: 0;
       padding: 0;
+      background: none;
     }
     h3 {
-      margin-bottom: 1mm;
+      font-size: 7.4pt;
+      margin-bottom: 1.2mm;
+    }
+    .chips {
+      gap: 1mm;
     }
     .chip {
-      border: 0;
-      padding: 0;
-      font-size: 9pt;
-    }
-    .chip + .chip::before {
-      content: '· ';
+      font-size: 7.6pt;
     }
   }
 </style>

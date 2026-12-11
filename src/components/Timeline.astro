@@ -105,7 +105,7 @@ const iso = (d: string) => d; // YYYY o YYYY-MM ya son válidos para <time datet
   }
   .item {
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 1px var(--line-style) var(--line);
     border-radius: var(--radius);
     padding: 1.25rem 1.4rem;
   }
@@ -121,7 +121,7 @@ const iso = (d: string) => d; // YYYY o YYYY-MM ya son válidos para <time datet
   .badge {
     margin-left: 0.4rem;
     padding: 0.05rem 0.5rem;
-    border-radius: 999px;
+    border-radius: var(--pill);
     background: var(--accent-soft);
     color: var(--accent);
     font-weight: 600;
@@ -173,30 +173,56 @@ const iso = (d: string) => d; // YYYY o YYYY-MM ya son válidos para <time datet
     }
   }
   @media print {
-    .timeline::before,
-    .timeline > li::before {
-      display: none;
+    .timeline::before {
+      left: 3px;
+      top: 2mm;
+      bottom: 2mm;
+      width: 1px;
+      background: var(--line);
     }
     .timeline > li {
-      padding-left: 0;
+      padding-left: 6mm;
     }
     .timeline > li + li {
-      margin-top: 4mm;
+      margin-top: 3.5mm;
+    }
+    .timeline > li::before {
+      top: 1.3mm;
+      width: 7px;
+      height: 7px;
+      border-width: 2px;
     }
     .item {
       border: 0;
       padding: 0;
+      background: none;
+    }
+    .period {
+      font-size: 7.6pt;
+      margin-bottom: 0.5mm;
+    }
+    h3 {
+      font-size: 11pt;
+    }
+    .org {
+      margin: 0 0 1mm;
+      font-size: 9pt;
+    }
+    .summary {
+      margin-bottom: 1mm;
+    }
+    details {
+      margin-bottom: 1.5mm;
     }
     summary {
       display: none;
     }
-    .chip {
-      border: 0;
-      padding: 0;
-      font-size: 8.5pt;
+    .highlights {
+      margin-top: 0;
+      padding-left: 4mm;
     }
-    .chip + .chip::before {
-      content: '· ';
+    .highlights li + li {
+      margin-top: 0.6mm;
     }
   }
 </style>

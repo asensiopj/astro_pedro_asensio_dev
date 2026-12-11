@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import SectionRail from '../components/SectionRail.astro';
 import Section from '../components/Section.astro';
 import Timeline from '../components/Timeline.astro';
 import TagList from '../components/TagList.astro';
@@ -36,6 +37,7 @@ const eduItems = education.map((e) => ({ title: e.title[lang], org: e.school, st
 
 <Base lang={lang}>
   <Header lang={lang} />
+  <SectionRail lang={lang} />
   <main id="main">
     <Hero lang={lang} />
 
@@ -114,6 +116,7 @@ const eduItems = education.map((e) => ({ title: e.title[lang], org: e.school, st
     a.href = `mailto:${addr}`;
     const label = a.querySelector('span');
     if (label) label.textContent = addr;
+    document.querySelectorAll('[data-email-text]').forEach((el) => (el.textContent = addr));
   });
 </script>
 
@@ -134,7 +137,7 @@ const eduItems = education.map((e) => ({ title: e.title[lang], org: e.school, st
   }
   .facts {
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 1px var(--line-style) var(--line);
     border-radius: var(--radius);
     padding: 1.1rem 1.2rem;
   }
@@ -170,7 +173,7 @@ const eduItems = education.map((e) => ({ title: e.title[lang], org: e.school, st
   }
   .cert {
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 1px var(--line-style) var(--line);
     border-radius: var(--radius);
     padding: 1rem 1.15rem;
   }
@@ -203,7 +206,7 @@ const eduItems = education.map((e) => ({ title: e.title[lang], org: e.school, st
     gap: 1.5rem;
     background: var(--hero);
     color: var(--hero-ink);
-    border-radius: calc(var(--radius) + 6px);
+    border-radius: calc(var(--radius) * 1.4);
     padding: clamp(1.5rem, 4vw, 2.5rem);
   }
   .contact-title {
@@ -238,38 +241,43 @@ const eduItems = education.map((e) => ({ title: e.title[lang], org: e.school, st
 
   @media print {
     .about {
-      grid-template-columns: 1fr 45mm;
+      grid-template-columns: 1fr 42mm;
       gap: 6mm;
     }
     .prose {
-      font-size: 10.5pt;
+      font-size: 9.6pt;
     }
-    .facts,
-    .cert,
-    .cert.ms {
+    .prose p {
+      margin-bottom: 1.6mm;
+    }
+    .facts {
+      padding: 2.5mm 3.5mm;
+      background: var(--chip);
       border: 0;
-      padding: 0;
-    }
-    .contact-title {
-      font-size: 12pt;
     }
     .certs {
-      grid-template-columns: 1fr 1fr;
-      gap: 2mm 6mm;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5mm 4mm;
     }
-    .contact {
-      background: none;
-      color: var(--ink);
-      padding: 0;
-    }
-    .contact-text {
-      color: var(--ink-2);
-    }
-    .contact-links .btn {
-      padding: 0;
-      color: var(--ink);
-      background: none;
+    .cert,
+    .cert.ms {
+      padding: 0 0 0 2.5mm;
       border: 0;
+      border-left: 2px var(--line-style) var(--line);
+      border-radius: 0;
+      background: none;
+    }
+    .cert.ms {
+      border-left-color: var(--accent);
+    }
+    .cert-meta {
+      font-size: 7.2pt;
+    }
+    .cert-name {
+      font-size: 8.6pt;
+    }
+    .cert-issuer {
+      font-size: 7.6pt;
     }
   }
 </style>

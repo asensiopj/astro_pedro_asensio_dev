@@ -9,7 +9,9 @@ CV / portfolio bilingüe (ES/EN) de **Pedro José Asensio Gálvez**, hecho con [
   - Open Graph;
   - sitemap.
 - Optimizado para LLMs: `/llms.txt`, `/llms-full.txt`, `/cv.md`, `/en/cv.md` y un `robots.txt` abierto a los bots de IA.
-- "Descargar CV" genera un PDF A4 con la hoja de estilos de impresión, así que no hay que mantener ningún PDF aparte.
+- "Descargar CV" genera un PDF A4 con la identidad de la web: cabecera oscura con foto, color de acento y timeline. No hay que mantener ningún PDF aparte, y el archivo se guarda como `CV_Pedro_Asensio_Galvez_ES/EN`.
+- Panel de personalización para el visitante: tema, color de acento, esquinas y líneas. Se guarda en `localStorage`, sin cookies.
+- Índice lateral de secciones con scroll-spy (a partir de 1280 px).
 - CSP con hashes generada por Astro y cabeceras de seguridad en `public/_headers`.
 
 ## Estructura
@@ -17,8 +19,8 @@ CV / portfolio bilingüe (ES/EN) de **Pedro José Asensio Gálvez**, hecho con [
 ```
 src/data/cv.ts        ← ÚNICA fuente de verdad del contenido (ES/EN)
 src/i18n/ui.ts        textos de la interfaz
-src/lib/              JSON-LD (seo.ts) y CV en Markdown (markdown.ts)
-src/components/       Header, Hero, Section, Timeline, TagList, Footer
+src/lib/              JSON-LD (seo.ts), CV en Markdown (markdown.ts) y preferencias visuales (prefs.ts)
+src/components/       Header, Hero, Section, Timeline, TagList, Footer, Customizer, SectionRail
 src/pages/            [...lang].astro (/ y /en/), [...lang]/cv.md.ts, llms*.txt, robots.txt, 404
 scripts/prepare-images.mjs   recorte del retrato y la imagen OG desde images/ (no versionado)
 ```

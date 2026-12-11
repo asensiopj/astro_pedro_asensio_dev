@@ -72,12 +72,20 @@ const jsonLd = JSON.stringify(buildJsonLd(lang));
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />
 
-    <!-- Tema antes del primer pintado (evita parpadeo) -->
+    <!-- Preferencias (tema, acento, esquinas, líneas) antes del primer pintado: sin parpadeo -->
     <script is:inline>
       (() => {
-        const s = localStorage.getItem('theme');
-        const d = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        let p = {};
+        try {
+          p = JSON.parse(localStorage.getItem('prefs') || '{}');
+        } catch {}
+        const r = document.documentElement;
+        const t = p.theme === 'light' || p.theme === 'dark' ? p.theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        r.dataset.theme = t;
+        r.dataset.themePref = p.theme || 'auto';
+        r.dataset.accent = p.accent || 'amber';
+        r.dataset.corners = p.corners || 'soft';
+        r.dataset.lines = p.lines || 'solid';
       })();
     </script>
 

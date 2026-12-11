@@ -7,7 +7,9 @@ interface Props {
 }
 const { lang } = Astro.props;
 const ui = t(lang);
-const year = new Date().getFullYear();
+const now = new Date();
+const year = now.getFullYear();
+const updated = now.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { month: 'long', year: 'numeric' });
 ---
 
 <footer class="site-footer">
@@ -18,13 +20,13 @@ const year = new Date().getFullYear();
       <a href={site.repo} rel="me noopener" target="_blank">GitHub</a> ·
       <a href="/llms.txt">llms.txt</a>
     </p>
-    <p class="print-only">pedroasensio.dev · {person.linkedin.replace('https://www.', '')}</p>
+    <p class="print-only">{lang === 'es' ? 'CV generado desde' : 'CV generated from'} pedroasensio.dev · {updated}</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--line);
+    border-top: 1px var(--line-style) var(--line);
     padding-block: 2rem;
     font-size: 0.88rem;
     color: var(--muted);
@@ -41,15 +43,9 @@ const year = new Date().getFullYear();
   a {
     color: inherit;
   }
-  .print-only {
-    display: none;
-  }
   @media print {
     .site-footer {
       padding-block: 4mm 0;
-    }
-    .print-only {
-      display: block;
     }
   }
 </style>

@@ -7,14 +7,25 @@
   --ink-2: #4a4e62;
   --muted: #5d6275;
   --line: #e2e4ea;
-  --accent: #b4561a; /* ámbar oscuro: AA sobre blanco */
-  --accent-soft: #fdeee2;
   --chip: #eef0f4;
   --hero: #2f3142; /* tinta del CV original */
   --hero-ink: #ffffff;
-  --hero-accent: #f7b27a;
 
+  /* Acento (personalizable): variante clara = AA sobre blanco, oscura = sobre tinta */
+  --a-l: #b4561a;
+  --a-d: #f7b27a;
+  --as-l: #fdeee2;
+  --as-d: #3a2a20;
+  --accent: var(--a-l);
+  --accent-soft: var(--as-l);
+  --hero-accent: var(--a-d);
+
+  /* Forma (personalizable) */
   --radius: 14px;
+  --radius-sm: 8px;
+  --pill: 999px;
+  --line-style: solid;
+
   --maxw: 72rem;
   --space: clamp(1rem, 2.5vw, 1.5rem);
   --font-body: var(--font-sans), system-ui, sans-serif;
@@ -29,10 +40,46 @@
   --ink-2: #c4c7d4;
   --muted: #9a9fb3;
   --line: #2d303c;
-  --accent: #f7b27a;
-  --accent-soft: #3a2a20;
   --chip: #262935;
   --hero: #1d1f27;
+  --accent: var(--a-d);
+  --accent-soft: var(--as-d);
+}
+
+/* Paletas de acento */
+:root[data-accent='blue'] {
+  --a-l: #1d5fbf;
+  --a-d: #8db8ff;
+  --as-l: #e6effc;
+  --as-d: #1e2a40;
+}
+:root[data-accent='green'] {
+  --a-l: #1f7a4d;
+  --a-d: #74d6a0;
+  --as-l: #e3f4ea;
+  --as-d: #1c3328;
+}
+:root[data-accent='violet'] {
+  --a-l: #6a3fc4;
+  --a-d: #bda5ff;
+  --as-l: #efe9fb;
+  --as-d: #2c2442;
+}
+:root[data-accent='rose'] {
+  --a-l: #b8325a;
+  --a-d: #ff9bb8;
+  --as-l: #fbe6ec;
+  --as-d: #3d2230;
+}
+
+/* Esquinas rectas / líneas discontinuas */
+:root[data-corners='sharp'] {
+  --radius: 3px;
+  --radius-sm: 2px;
+  --pill: 3px;
+}
+:root[data-lines='dashed'] {
+  --line-style: dashed;
 }
 
 /* ---------- Base ---------- */
@@ -130,7 +177,7 @@ a:hover {
   padding: 0.6rem 1rem;
   background: var(--ink);
   color: var(--bg);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .skip-link:focus {
@@ -150,10 +197,30 @@ a:hover {
   font-family: var(--font-code);
   font-size: 0.78rem;
   padding: 0.22rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--pill);
   background: var(--chip);
   color: var(--ink-2);
-  border: 1px solid var(--line);
+  border: 1px var(--line-style) var(--line);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: var(--pill);
+  border: 1px var(--line-style) var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.icon-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 .btn {
@@ -161,7 +228,7 @@ a:hover {
   align-items: center;
   gap: 0.5rem;
   padding: 0.65rem 1.1rem;
-  border-radius: 999px;
+  border-radius: var(--pill);
   font: inherit;
   font-size: 0.95rem;
   font-weight: 600;
@@ -181,37 +248,58 @@ a:hover {
   flex: none;
 }
 
-/* ---------- Print: CV en A4 ---------- */
+/* ---------- Print: CV en A4 con la identidad de la web ---------- */
+.print-only {
+  display: none;
+}
+
 @media print {
   @page {
     size: A4;
-    margin: 14mm 14mm 16mm;
+    margin: 11mm 12mm 13mm;
   }
 
+  /* Paleta clara para papel; conserva el acento y la forma elegidos por el visitante */
   :root,
   :root[data-theme='dark'] {
     color-scheme: light;
     --bg: #fff;
     --surface: #fff;
-    --ink: #111;
-    --ink-2: #333;
-    --muted: #555;
-    --line: #ddd;
-    --accent: #9a4512;
-    --chip: #fff;
-    --hero: #fff;
-    --hero-ink: #111;
-    --hero-accent: #9a4512;
+    --ink: #1c1e26;
+    --ink-2: #3a3d4c;
+    --muted: #5d6275;
+    --line: #dfe2e8;
+    --chip: #f3f4f7;
+    --hero: #2f3142;
+    --hero-ink: #fff;
+    --accent: var(--a-l);
+    --accent-soft: var(--as-l);
+    --hero-accent: var(--a-d);
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   body {
-    font-size: 10.5pt;
-    line-height: 1.45;
+    font-size: 9.6pt;
+    line-height: 1.42;
+    background: #fff;
+  }
+
+  .container {
+    width: 100%;
   }
 
   .no-print,
-  .skip-link {
+  .skip-link,
+  #contact {
     display: none !important;
+  }
+
+  .print-only {
+    display: revert;
   }
 
   a {
@@ -219,13 +307,28 @@ a:hover {
     text-decoration: none;
   }
 
-  section,
-  article {
-    break-inside: avoid-page;
+  /* Bloques pequeños sin partir; las experiencias largas sí pueden fluir entre páginas */
+  li li,
+  header,
+  .chips,
+  .group,
+  .cert,
+  .facts {
+    break-inside: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
   }
 
   h2,
   h3 {
     break-after: avoid;
+  }
+
+  .chip {
+    font-size: 7.4pt;
+    padding: 0.05rem 0.4rem;
   }
 }

@@ -1,0 +1,142 @@
+---
+import type { Lang } from '../data/cv';
+import { sectionIds, t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+---
+
+<nav class="rail no-print" aria-label={ui.rail}>
+  <ol>
+    {
+      sectionIds.map((id, i) => (
+        <li>
+          <a href={`#${id}`} data-rail-link>
+            <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
+            <span class="label">{ui.nav[id]}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  // Scroll-spy: marca la sección visible en el índice lateral y en la navegación superior
+  const ids = [...document.querySelectorAll<HTMLAnchorElement>('[data-rail-link]')].map((a) => a.hash.slice(1));
+  const sections = ids.map((id) => document.getElementById(id)).filter((s): s is HTMLElement => !!s);
+  const rail = document.querySelector<HTMLElement>('.rail');
+  const hero = document.querySelector('.hero');
+
+  const setActive = (id: string | null) => {
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+      if (!a.closest('nav')) return;
+      if (id && a.hash === `#${id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+
+  // Sección activa = la que cruza la franja superior-media de la ventana
+  const visible = new Set<string>();
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+      setActive(ids.find((id) => visible.has(id)) ?? null);
+    },
+    { rootMargin: '-30% 0px -60% 0px' },
+  );
+  sections.forEach((s) => spy.observe(s));
+
+  // El índice aparece al dejar atrás el hero
+  if (hero && rail) {
+    new IntersectionObserver(([e]) => rail.classList.toggle('show', !e.isIntersecting), { threshold: 0.15 }).observe(hero);
+  }
+</script>
+
+<style>
+  .rail {
+    display: none;
+  }
+
+  @media (min-width: 1280px) {
+    .rail {
+      display: block;
+      position: fixed;
+      left: clamp(0.75rem, calc((100vw - var(--maxw)) / 2 - 7.5rem), 3rem);
+      top: 50%;
+      z-index: 40;
+      translate: -0.5rem -50%;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.25s ease,
+        translate 0.25s ease;
+    }
+    .rail:global(.show) {
+      opacity: 1;
+      translate: 0 -50%;
+      pointer-events: auto;
+    }
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 0.9rem;
+      border-left: 1px var(--line-style) var(--line);
+    }
+    a {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding: 0.32rem 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    a::before {
+      content: '';
+      position: absolute;
+      left: calc(-0.9rem - 1px);
+      top: 0.3rem;
+      bottom: 0.3rem;
+      width: 2px;
+      background: transparent;
+      transition: background 0.2s ease;
+    }
+    a:hover,
+    a[aria-current='true'] {
+      color: var(--ink);
+    }
+    a[aria-current='true']::before {
+      background: var(--accent);
+    }
+    .n {
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+    /* Entre 1280 y 1520 px solo números; la etiqueta aparece al pasar el ratón o con foco */
+    .label {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .rail:hover .label,
+    .rail:focus-within .label {
+      opacity: 1;
+    }
+    .rail:hover ol,
+    .rail:focus-within ol {
+      background: var(--bg);
+      box-shadow: 0 0 0 0.6rem var(--bg);
+    }
+  }
+
+  @media (min-width: 1520px) {
+    .label {
+      opacity: 1;
+    }
+  }
+</style>

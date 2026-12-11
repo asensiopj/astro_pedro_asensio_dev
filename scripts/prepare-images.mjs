@@ -21,13 +21,18 @@ if (!existsSync(SRC)) {
 }
 mkdirSync(dirname(PORTRAIT), { recursive: true });
 
-// Recorte a busto (coordenadas sobre el original 3648×5472)
-const crop = { left: 430, top: 260, width: 2400, height: 3000 };
+// Encuadre de retrato (coordenadas sobre el original 3648×5472), criterio fotográfico:
+//  - ojos sobre el tercio superior y ~11 % de aire sobre la cabeza
+//  - cara ligeramente a la derecha del centro: aire en la dirección de la mirada
+//  - hombro izquierdo con margen (sin tangentes), hombro derecho cortado con decisión
+//  - corte inferior a media altura del pecho, lejos de codos y manos
+const crop = { left: 470, top: 240, width: 2040, height: 2550 };
 
 await sharp(SRC)
   .rotate() // respeta orientación EXIF antes de descartarla
   .extract(crop)
-  .resize(1000, 1250)
+  .resize(1000, 1250, { kernel: 'lanczos3' })
+  .sharpen({ sigma: 0.6 })
   .jpeg({ quality: 82, mozjpeg: true, progressive: true })
   .toFile(PORTRAIT);
 
@@ -38,7 +43,8 @@ const photoW = 504; // 4:5 → 504×630
 const photo = await sharp(SRC)
   .rotate()
   .extract(crop)
-  .resize(photoW, H)
+  .resize(photoW, H, { kernel: 'lanczos3' })
+  .sharpen({ sigma: 0.6 })
   .toBuffer();
 
 const svg = `
