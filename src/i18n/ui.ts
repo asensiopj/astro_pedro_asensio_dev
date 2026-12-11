@@ -21,7 +21,7 @@ export const ui = {
     printLabel: 'Descargar o imprimir el CV en PDF',
     theme: 'Cambiar tema claro / oscuro',
     langSwitch: 'English',
-    langSwitchLabel: 'Read this page in English',
+    langSwitchLabel: 'EN · Read this page in English',
     contactCta: 'Contactar',
     contactTitle: '¿Hablamos de datos?',
     contactText:
@@ -71,7 +71,7 @@ export const ui = {
     printLabel: 'Download or print the CV as PDF',
     theme: 'Toggle light / dark theme',
     langSwitch: 'Español',
-    langSwitchLabel: 'Leer esta página en español',
+    langSwitchLabel: 'ES · Leer esta página en español',
     contactCta: 'Get in touch',
     contactTitle: "Let's talk data",
     contactText:
