@@ -1,21 +1,22 @@
 /* ---------- Tokens ---------- */
 :root {
   color-scheme: light;
-  --bg: #f6f7f9;
+  /* Neutros grafito (zinc), sin tinte azulado */
+  --bg: #fafafa;
   --surface: #ffffff;
-  --ink: #23252f;
-  --ink-2: #4a4e62;
-  --muted: #5d6275;
-  --line: #e2e4ea;
-  --chip: #eef0f4;
-  --hero: #2f3142; /* tinta del CV original */
-  --hero-ink: #ffffff;
+  --ink: #18181b;
+  --ink-2: #3f3f46;
+  --muted: #63636b;
+  --line: #e4e4e7;
+  --chip: #f4f4f5;
+  --hero: #111113;
+  --hero-ink: #fafafa;
 
-  /* Acento (personalizable): variante clara = AA sobre blanco, oscura = sobre tinta */
-  --a-l: #b4561a;
-  --a-d: #f7b27a;
-  --as-l: #fdeee2;
-  --as-d: #3a2a20;
+  /* Acento (personalizable), esmeralda por defecto: clara = AA sobre blanco, oscura = sobre grafito */
+  --a-l: #047857;
+  --a-d: #34d399;
+  --as-l: #ecfdf5;
+  --as-d: #0f2a21;
   --accent: var(--a-l);
   --accent-soft: var(--as-l);
   --hero-accent: var(--a-d);
@@ -34,42 +35,42 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #15161c;
-  --surface: #1d1f27;
-  --ink: #eceef4;
-  --ink-2: #c4c7d4;
-  --muted: #9a9fb3;
-  --line: #2d303c;
-  --chip: #262935;
-  --hero: #1d1f27;
+  --bg: #09090b;
+  --surface: #141417;
+  --ink: #f4f4f5;
+  --ink-2: #d4d4d8;
+  --muted: #a1a1aa;
+  --line: #27272a;
+  --chip: #1c1c20;
+  --hero: #141417;
   --accent: var(--a-d);
   --accent-soft: var(--as-d);
 }
 
 /* Paletas de acento */
 :root[data-accent='blue'] {
-  --a-l: #1d5fbf;
-  --a-d: #8db8ff;
-  --as-l: #e6effc;
-  --as-d: #1e2a40;
+  --a-l: #1d4ed8;
+  --a-d: #60a5fa;
+  --as-l: #eff6ff;
+  --as-d: #16213d;
 }
-:root[data-accent='green'] {
-  --a-l: #1f7a4d;
-  --a-d: #74d6a0;
-  --as-l: #e3f4ea;
-  --as-d: #1c3328;
+:root[data-accent='amber'] {
+  --a-l: #c2410c;
+  --a-d: #fb923c;
+  --as-l: #fff7ed;
+  --as-d: #3a2414;
 }
 :root[data-accent='violet'] {
-  --a-l: #6a3fc4;
-  --a-d: #bda5ff;
-  --as-l: #efe9fb;
-  --as-d: #2c2442;
+  --a-l: #6d28d9;
+  --a-d: #a78bfa;
+  --as-l: #f5f3ff;
+  --as-d: #251c3f;
 }
 :root[data-accent='rose'] {
-  --a-l: #b8325a;
-  --a-d: #ff9bb8;
-  --as-l: #fbe6ec;
-  --as-d: #3d2230;
+  --a-l: #be123c;
+  --a-d: #fb7185;
+  --as-l: #fff1f2;
+  --as-d: #3b1720;
 }
 
 /* Esquinas rectas / líneas discontinuas */
@@ -274,12 +275,12 @@ a:hover {
     color-scheme: light;
     --bg: #fff;
     --surface: #fff;
-    --ink: #1c1e26;
-    --ink-2: #3a3d4c;
-    --muted: #5d6275;
-    --line: #dfe2e8;
-    --chip: #f3f4f7;
-    --hero: #2f3142;
+    --ink: #18181b;
+    --ink-2: #3f3f46;
+    --muted: #63636b;
+    --line: #e4e4e7;
+    --chip: #f4f4f5;
+    --hero: #18181b;
     --hero-ink: #fff;
     --accent: var(--a-l);
     --accent-soft: var(--as-l);

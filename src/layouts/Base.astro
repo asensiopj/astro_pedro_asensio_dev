@@ -34,7 +34,7 @@ const jsonLd = JSON.stringify(buildJsonLd(lang));
     <meta name="author" content="Pedro José Asensio Gálvez" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#2f3142" />
+    <meta name="theme-color" content="#111113" />
 
     {!noindex && <link rel="canonical" href={canonical} />}
     {
@@ -83,7 +83,7 @@ const jsonLd = JSON.stringify(buildJsonLd(lang));
         const t = p.theme === 'light' || p.theme === 'dark' ? p.theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         r.dataset.theme = t;
         r.dataset.themePref = p.theme || 'auto';
-        r.dataset.accent = p.accent || 'amber';
+        r.dataset.accent = p.accent || 'emerald';
         r.dataset.corners = p.corners || 'soft';
         r.dataset.lines = p.lines || 'solid';
       })();

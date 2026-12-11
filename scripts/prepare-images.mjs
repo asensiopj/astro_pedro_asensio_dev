@@ -48,12 +48,12 @@ const photo = await sharp(SRC)
 
 const svg = `
 <svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="100%" height="100%" fill="#23252f"/>
-  <rect x="72" y="150" width="56" height="6" rx="3" fill="#f7b27a"/>
+  <rect width="100%" height="100%" fill="#111113"/>
+  <rect x="72" y="150" width="56" height="6" rx="3" fill="#34d399"/>
   <text x="72" y="235" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#ffffff">Pedro José</text>
   <text x="72" y="305" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="62" font-weight="300" fill="#ffffff">Asensio Gálvez</text>
-  <text x="72" y="375" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#f7b27a">Senior Data Engineer · Analytics &amp; BI</text>
-  <text x="72" y="425" font-family="Consolas, Menlo, monospace" font-size="22" fill="#a9adc1">dbt · BigQuery · Python · Power BI · Fabric</text>
+  <text x="72" y="375" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#34d399">Senior Data Engineer · Analytics &amp; BI</text>
+  <text x="72" y="425" font-family="Consolas, Menlo, monospace" font-size="22" fill="#a1a1aa">dbt · BigQuery · Python · Power BI · Fabric</text>
   <text x="72" y="540" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ffffff">pedroasensio.dev</text>
 </svg>`;
 

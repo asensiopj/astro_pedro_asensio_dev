@@ -3,7 +3,7 @@
  * El script inline de Base.astro aplica estas mismas claves antes del primer pintado.
  */
 export type Theme = 'light' | 'dark' | 'auto';
-export type Accent = 'amber' | 'blue' | 'green' | 'violet' | 'rose';
+export type Accent = 'emerald' | 'blue' | 'amber' | 'violet' | 'rose';
 export interface Prefs {
   theme: Theme;
   accent: Accent;
@@ -11,8 +11,8 @@ export interface Prefs {
   lines: 'solid' | 'dashed';
 }
 
-export const DEFAULTS: Prefs = { theme: 'auto', accent: 'amber', corners: 'soft', lines: 'solid' };
-export const ACCENTS: Accent[] = ['amber', 'blue', 'green', 'violet', 'rose'];
+export const DEFAULTS: Prefs = { theme: 'auto', accent: 'emerald', corners: 'soft', lines: 'solid' };
+export const ACCENTS: Accent[] = ['emerald', 'blue', 'amber', 'violet', 'rose'];
 const KEY = 'prefs';
 const root = document.documentElement;
 const dark = matchMedia('(prefers-color-scheme: dark)');
